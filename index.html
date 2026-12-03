@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoKditos | Dulces Artesanales</title>
+    <style>
+        :root {
+            --bg-beige: #F5EFE6;        /* Beige suave de fondo */
+            --card-crema: #FFFBF7;      /* Crema claro para la tarjeta */
+            --vino-tinto: #6D213C;      /* Vino tinto principal */
+            --vino-oscuro: #4E1428;     /* Vino tinto profundo */
+            --rosa-crema: #F3D8D8;      /* Rosa crema pastel */
+            --rosa-borde: #E5BDBD;      /* Detalle rosa pastel */
+            --whatsapp: #25D366;
+            --texto-principal: #3D1E26;
+            --texto-suave: #7A545E;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-beige);
+            color: var(--texto-principal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        .container {
+            background-color: var(--card-crema);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 26px;
+            padding: 28px 20px;
+            box-shadow: 0 12px 32px rgba(109, 33, 60, 0.10);
+            border: 1px solid var(--rosa-crema);
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 14px auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--vino-tinto), var(--rosa-crema));
+            box-shadow: 0 6px 16px rgba(109, 33, 60, 0.15);
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: var(--card-crema);
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--vino-tinto);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            font-size: 0.94rem;
+            color: var(--texto-suave);
+            margin-bottom: 22px;
+            line-height: 1.4;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--vino-tinto);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Galería de los 3 productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .product-item {
+            background-color: var(--rosa-crema);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--rosa-borde);
+            box-shadow: 0 4px 10px rgba(109, 33, 60, 0.06);
+            transition: transform 0.2s ease;
+        }
+
+        .product-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 115px;
+            object-fit: cover;
+            display: block;
+            background-color: var(--bg-beige);
+        }
+
+        .product-name {
+            padding: 8px 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--vino-oscuro);
+            line-height: 1.2;
+        }
+
+        /* Botones de contacto */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 15px 20px;
+            border-radius: 14px;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+        }
+
+        .btn-instagram {
+            background-color: var(--vino-tinto);
+            color: var(--card-crema);
+            border: 1px solid var(--vino-oscuro);
+            box-shadow: 0 4px 14px rgba(109, 33, 60, 0.22);
+        }
+
+        .btn-instagram:hover {
+            background-color: var(--vino-oscuro);
+        }
+
+        footer {
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+        }
+
+        /* Ajuste para pantallas muy pequeñas */
+        @media (max-width: 360px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-item img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo de BoKditos -->
+        <div class="logo-wrapper">
+            <img src="logo.png" alt="Logo BoKditos" class="logo">
+        </div>
+
+        <h1>Una marca familiar</h1>
+        <p class="subtitle">Un bocado que te llena el corazon. ¡Pide al detal o al mayor!</p>
+
+        <div class="section-title">Nuestros Dulces para esta navidad</div>
+
+        <!-- Galería de 3 productos -->
+        <div class="products-grid">
+            <div class="product-item">
+                <img src="ponque.jpg" alt="Ponqué Negro">
+                <div class="product-name">Ponqué Negro</div>
+            </div>
+
+            <div class="product-item">
+                <img src="ricoco.jpg" alt="Ricocos">
+                <div class="product-name">Ricocos</div>
+            </div>
+
+            <div class="product-item">
+                <img src="golfeado.jpg" alt="Golfeados">
+                <div class="product-name">Golfeados</div>
+            </div>
+        </div>
+
+        <!-- Enlaces -->
+        <div class="links">
+            <!-- Cambia 584120000000 por tu número real -->
+            <a href="https://wa.me/584120000000?text=Hola%20BoKditos,%20escane%C3%A9%20el%20QR%20de%20su%20empaque%20y%20quiero%20hacer%20un%20pedido" 
+               class="btn btn-whatsapp" target="_blank" rel="noopener">
+                Pedir por WhatsApp
+            </a>
+
+            <!-- Cambia 'tu_usuario' por el usuario de Instagram de BoKditos -->
+            <a href="https://instagram.com/tu_usuario" 
+               class="btn btn-instagram" target="_blank" rel="noopener">
+                Síguenos en Instagram
+            </a>
+        </div>
+
+        <footer>
+            BoKditos • Coro, Estado Falcón
+        </footer>
+    </div>
+
+</body>
+</html>
