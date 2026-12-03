@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoKditos | Dulces Artesanales</title>
+    <style>
+        :root {
+            --bg-beige: #F5EFE6;        /* Beige suave de fondo */
+            --card-crema: #FFFBF7;      /* Crema claro para la tarjeta */
+            --vino-tinto: #6D213C;      /* Vino tinto principal */
+            --vino-oscuro: #4E1428;     /* Vino tinto profundo */
+            --rosa-crema: #F3D8D8;      /* Rosa crema pastel */
+            --rosa-borde: #E5BDBD;      /* Detalle rosa pastel */
+            --whatsapp: #25D366;
+            --texto-principal: #3D1E26;
+            --texto-suave: #7A545E;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-beige);
+            color: var(--texto-principal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        /* Animación de entrada general */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animación suave tipo "flotado" para el logo */
+        @keyframes floatLogo {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Destello sutil en el botón principal */
+        @keyframes softPulse {
+            0%, 100% {
+                box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+            }
+            50% {
+                box-shadow: 0 6px 22px rgba(37, 211, 102, 0.48);
+            }
+        }
+
+        .container {
+            background-color: var(--card-crema);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 26px;
+            padding: 28px 20px;
+            box-shadow: 0 12px 32px rgba(109, 33, 60, 0.10);
+            border: 1px solid var(--rosa-crema);
+            text-align: center;
+            animation: fadeUp 0.6s ease-out both;
+        }
+
+        .logo-wrapper {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 14px auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--vino-tinto), var(--rosa-crema));
+            box-shadow: 0 6px 16px rgba(109, 33, 60, 0.15);
+            cursor: pointer;
+            animation: floatLogo 3.5s ease-in-out infinite;
+            transition: transform 0.25s ease;
+        }
+
+        .logo-wrapper:hover {
+            animation-play-state: paused;
+            transform: scale(1.05);
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: var(--card-crema);
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: var(--vino-tinto);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            animation: fadeUp 0.6s ease-out 0.1s both;
+        }
+
+        p.subtitle {
+            font-size: 0.94rem;
+            color: var(--texto-suave);
+            margin-bottom: 22px;
+            line-height: 1.4;
+            animation: fadeUp 0.6s ease-out 0.18s both;
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--vino-tinto);
+            font-weight: 700;
+            margin-bottom: 12px;
+            animation: fadeUp 0.6s ease-out 0.24s both;
+        }
+
+        /* Galería de los 3 productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .product-item {
+            background-color: var(--rosa-crema);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--rosa-borde);
+            box-shadow: 0 4px 10px rgba(109, 33, 60, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            animation: fadeUp 0.55s ease-out both;
+        }
+
+        /* Aparición escalonada de cada producto */
+        .product-item:nth-child(1) { animation-delay: 0.28s; }
+        .product-item:nth-child(2) { animation-delay: 0.38s; }
+        .product-item:nth-child(3) { animation-delay: 0.48s; }
+
+        .product-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(109, 33, 60, 0.14);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 115px;
+            object-fit: cover;
+            display: block;
+            background-color: var(--bg-beige);
+            transition: transform 0.35s ease;
+        }
+
+        .product-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .product-name {
+            padding: 8px 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--vino-oscuro);
+            line-height: 1.2;
+        }
+
+        /* Botones de contacto */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeUp 0.6s ease-out 0.56s both;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 15px 20px;
+            border-radius: 14px;
+            transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #FFFFFF;
+            animation: softPulse 2.8s infinite;
+        }
+
+        .btn-instagram {
+            background-color: var(--vino-tinto);
+            color: var(--card-crema);
+            border: 1px solid var(--vino-oscuro);
+            box-shadow: 0 4px 14px rgba(109, 33, 60, 0.22);
+        }
+
+        .btn-instagram:hover {
+            background-color: var(--vino-oscuro);
+        }
+
+        footer {
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+            animation: fadeUp 0.6s ease-out 0.65s both;
+        }
+
+        /* Visor ampliado de imagen (Lightbox) con transición suave */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(36, 10, 20, 0.88);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-img {
+            max-width: 95vw;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            border-radius: 18px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            border: 2px solid var(--rosa-crema);
+            background-color: var(--card-crema);
+            transform: scale(0.9);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-caption {
+            margin-top: 12px;
+            color: var(--card-crema);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--card-crema);
+            color: var(--vino-oscuro);
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Respeta usuarios con reducción de movimiento activada */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Ajuste para pantallas muy pequeñas */
+        @media (max-width: 360px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-item img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo de BoKditos -->
+        <div class="logo-wrapper">
+            <img src="logo.png" alt="Logo BoKditos" class="logo">
+        </div>
+
+        <h1>Una marca familiar</h1>
+        <p class="subtitle">Un bocado que te llena el corazon. ¡Pide al detal o al mayor!</p>
+
+        <div class="section-title">Nuestros Dulces para esta navidad</div>
+
+        <!-- Galería de 3 productos -->
+        <div class="products-grid">
+            <div class="product-item">
+                <img src="ponque.jpg" alt="Ponqué Negro">
+                <div class="product-name">Ponqué Negro</div>
+            </div>
+
+            <div class="product-item">
+                <img src="ricoco.jpg" alt="Ricocos">
+                <div class="product-name">Ricocos</div>
+            </div>
+
+            <div class="product-item">
+                <img src="golfeado.jpg" alt="Golfeados">
+                <div class="product-name">Golfeados</div>
+            </div>
+        </div>
+
+        <!-- Enlaces -->
+        <div class="links">
+            <a href="https://wa.me/584161829809?text=Hola%20BoKditos,%20escane%C3%A9%20el%20QR%20de%20su%20empaque%20y%20quiero%20hacer%20un%20pedido" 
+               class="btn btn-whatsapp" target="_blank" rel="noopener">
+                Pedir por WhatsApp
+            </a>
+
+            <!-- Cambia 'tu_usuario' por el usuario de Instagram de BoKditos -->
+            <a href="https://instagram.com/tu_usuario" 
+               class="btn btn-instagram" target="_blank" rel="noopener">
+                Síguenos en Instagram
+            </a>
+        </div>
+
+        <footer>
+            BoKditos • Coro, Estado Falcón
+        </footer>
+    </div>
+
+    <!-- Modal para ver imágenes en grande -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const clickableImages = document.querySelectorAll('.logo, .product-item img');
+
+        clickableImages.forEach((img) => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.currentSrc || img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = img.alt || '';
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+            setTimeout(() => {
+                if (!lightbox.classList.contains('active')) {
+                    lightboxImg.src = '';
+                }
+            }, 250);
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+    </script>
+
+</body>
+</html>
